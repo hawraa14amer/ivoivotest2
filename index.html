@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الصفحة الرئيسية - المنظمة التطوعية العراقية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #561C24;
+            --secondary-color: #6D2932;
+            --accent-color: #C7B7A3;
+            --light-bg: #E8D8C4;
+            --text-dark: #561C24;
+            --text-light: #E8D8C4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .header-divider {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            z-index: 999;
+            transition: all 0.4s ease;
+        }
+
+        .header-divider.hidden {
+            opacity: 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 2px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1);
+        }
+
+        .org-name {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .org-name-ar {
+            font-size: 24px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .org-name-en {
+            font-family: 'Times New Roman', serif;
+            font-size: 16px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--primary-color);
+            min-width: 200px;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-link {
+            padding: 12px 20px;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-link:hover {
+            background-color: var(--secondary-color);
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 30px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('pattern.png') repeat;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .hero-img {
+            max-width: 75%;
+            height: auto;
+            max-height: 220px;
+            margin-bottom: 25px;
+            transform: translateY(25px);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero-subtitle {
+            font-family: 'Times New Roman', serif;
+            font-size: 26px;
+            margin-top: 25px;
+            transform: translateY(25px);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 80px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(86, 28, 36, 0.15);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 70px;
+            transform: translateY(25px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .section-header.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .section-title-ar {
+            font-size: 44px;
+            color: var(--text-dark);
+            margin: 0;
+            font-weight: 400;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title-en {
+            font-family: 'Times New Roman', serif;
+            font-size: 24px;
+            color: var(--secondary-color);
+            margin: 20px 0 0 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .articles-container {
+            display: flex;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .article-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .article-column.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .article-card {
+            text-align: center;
+            cursor: pointer;
+            perspective: 1000px;
+            width: 100%;
+        }
+
+        .article-title {
+            font-size: 26px;
+            margin-top: 30px;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .article-subtitle {
+            font-family: 'Times New Roman', serif;
+            font-size: 20px;
+            margin-top: 10px;
+            color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .article-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 25px 50px rgba(86, 28, 36, 0.35);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: all 0.5s ease;
+        }
+
+        /* Hover Effects */
+        .article-card:hover .article-image-wrapper {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 35px 70px rgba(86, 28, 36, 0.5);
+        }
+
+        .article-card:hover .article-image {
+            transform: scale(1.08);
+        }
+
+        .article-card:hover .article-title,
+        .article-card:hover .article-subtitle {
+            color: var(--secondary-color);
+            transform: translateY(-8px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            text-align: center;
+            padding: 50px 0;
+            font-size: 18px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), var(--text-light), var(--accent-color));
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .articles-container {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .section {
+                padding: 80px 50px;
+            }
+
+            .articles-container {
+                gap: 30px;
+            }
+
+            .article-image {
+                height: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: 70px;
+                padding: 0 20px;
+            }
+
+            .header-divider {
+                top: 70px;
+            }
+
+            .section {
+                padding: 70px 30px;
+            }
+
+            .articles-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+
+            .section-title-ar {
+                font-size: 38px;
+            }
+
+            .section-title-en {
+                font-size: 22px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .nav-link {
+                padding: 8px 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                height: 65px;
+                padding: 0 15px;
+            }
+
+            .logo-img {
+                height: 50px;
+                width: 50px;
+            }
+
+            .org-name-ar {
+                font-size: 20px;
+            }
+
+            .org-name-en {
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 550px;
+                margin-top: 65px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section-title-ar {
+                font-size: 32px;
+            }
+
+            .section-title-en {
+                font-size: 20px;
+                margin-top: 15px;
+            }
+
+            .article-title {
+                font-size: 24px;
+            }
+
+            .article-subtitle {
+                font-size: 18px;
+            }
+
+            .nav-link {
+                font-size: 15px;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="main-header">
+        <div class="logo-container">
+            <img src="IVO.png" alt="شعار المنظمة التطوعية العراقية" class="logo-img" />
+            <div class="org-name">
+                <span class="org-name-ar">المنظمة التطوعية العراقية</span>
+                <span class="org-name-en">Iraqi Voluntary Organization</span>
+            </div>
+        </div>
+        <nav>
+            <a href="#" class="nav-link">الرئيسية</a>
+            <a href="#" class="nav-link">من نحن؟</a>
+            <div class="dropdown">
+                <a href="#" class="nav-link dropbtn">الأقسام الفكرية ▼</a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">الفكر السياسي</a>
+                    <a href="#" class="dropdown-link">الفكر الاقتصادي</a>
+                    <a href="#" class="dropdown-link">الفكر الاجتماعي</a>
+                </div>
+            </div>
+            <a href="#" class="nav-link">رسائل الماجستير</a>
+            <a href="#" class="nav-link">اتصل بنا</a>
+        </nav>
+    </header>
+
+    <div class="header-divider"></div>
+
+    <section class="hero" id="hero-section">
+        <img src="ivo (2).png" alt="المنظمة التطوعية العراقية" class="hero-img" />
+        <h2 class="hero-subtitle">Iraqi Voluntary Organization</h2>
+    </section>
+
+    <!-- Featured Articles Section -->
+    <section class="section featured-article-clean">
+        <div class="section-header">
+            <h3 class="section-title-ar">مقالة رئيسية مميزة</h3>
+            <h4 class="section-title-en">Highlighted Main Article</h4>
+        </div>
+        <div class="articles-container">
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="morenew.avif" alt="صورة 1" class="article-image">
+                    </div>
+                    <h3 class="article-title">عنوان المقال الأول</h3>
+                    <h4 class="article-subtitle">First Article Title</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="latest.avif" alt="صورة 2" class="article-image">
+                    </div>
+                    <h3 class="article-title">عنوان المقال الثاني</h3>
+                    <h4 class="article-subtitle">Second Article Title</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="pic21.avif" alt="صورة 3" class="article-image">
+                    </div>
+                    <h3 class="article-title">عنوان المقال الثالث</h3>
+                    <h4 class="article-subtitle">Third Article Title</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Articles Section -->
+    <section class="section latest-article">
+        <div class="section-header">
+            <h3 class="section-title-ar">أحدث المقالات</h3>
+            <h4 class="section-title-en">Latest Articles</h4>
+        </div>
+        <div class="articles-container">
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="newnew.avif" alt="صورة 4" class="article-image">
+                    </div>
+                    <h3 class="article-title">عنوان المقال الاول</h3>
+                    <h4 class="article-subtitle">First Article Title</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="newbooks.avif" alt="صورة 5" class="article-image">
+                    </div>
+                    <h3 class="article-title">عنوان المقال الثاني</h3>
+                    <h4 class="article-subtitle">Second Article Title</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="books3.avif" alt="صورة 6" class="article-image">
+                    </div>
+                    <h3 class="article-title">عنوان المقال الثالث</h3>
+                    <h4 class="article-subtitle">Third Article Title</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Articles Section -->
+    <section class="section recent-publications">
+        <div class="section-header">
+            <h3 class="section-title-ar">المقالات المميزه</h3>
+            <h4 class="section-title-en">Top Reads</h4>
+        </div>
+        <div class="articles-container">
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="books4.avif" alt="منشور 1" class="article-image">
+                    </div>
+                    <h3 class="article-title">المقال الاول</h3>
+                    <h4 class="article-subtitle">First</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="pic22.avif" alt="منشور 2" class="article-image">
+                    </div>
+                    <h3 class="article-title">المقال الثاني</h3>
+                    <h4 class="article-subtitle">Second</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="pic23.avif" alt="منشور 3" class="article-image">
+                    </div>
+                    <h3 class="article-title">المقال الثالث</h3>
+                    <h4 class="article-subtitle">Third</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Magazine Section -->
+    <section class="section upcoming-events">
+        <div class="section-header">
+            <h3 class="section-title-ar">نبذه عن المجله</h3>
+            <h4 class="section-title-en">About Us</h4>
+        </div>
+        <div class="articles-container">
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="picpic1.avif" alt="فعالية 1" class="article-image">
+                    </div>
+                    <h3 class="article-title">الرؤيه والرسالة</h3>
+                    <h4 class="article-subtitle">Vision And Message</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="picpic2.avif" alt="فعالية 2" class="article-image">
+                    </div>
+                    <h3 class="article-title">القصه والاهداف</h3>
+                    <h4 class="article-subtitle">Story And Goals</h4>
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-card">
+                    <div class="article-image-wrapper">
+                        <img src="picpic3.avif" alt="فعالية 3" class="article-image">
+                    </div>
+                    <h3 class="article-title">فريق العمل الاساسي</h3>
+                    <h4 class="article-subtitle">Main Team Members</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        المنظمة التطوعية العراقية - Iraqi Voluntary Organization
+    </footer>
+
+    <script>
+        // Improved scroll performance with requestAnimationFrame
+        let lastScrollY = 0;
+        let ticking = false;
+
+        const header = document.getElementById('main-header');
+        const headerDivider = document.querySelector('.header-divider');
+
+        function updateHeader() {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY <= 50) {
+                header.classList.remove('hidden');
+                headerDivider.classList.remove('hidden');
+            } else if (currentScrollY > lastScrollY) {
+                header.classList.add('hidden');
+                headerDivider.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                headerDivider.classList.remove('hidden');
+            }
+
+            lastScrollY = currentScrollY;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const animateElements = () => {
+            const sections = document.querySelectorAll('.section');
+            const options = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionHeader = entry.target.querySelector('.section-header');
+                        const articles = entry.target.querySelectorAll('.article-column');
+
+                        if (sectionHeader) sectionHeader.classList.add('animate');
+
+                        articles.forEach((article, index) => {
+                            setTimeout(() => {
+                                article.classList.add('animate');
+                            }, index * 200);
+                        });
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        };
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            animateElements();
+
+            // Image click handlers
+            document.querySelectorAll('.article-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    // Add your navigation logic here
+                    console.log('Article clicked - implement navigation');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
